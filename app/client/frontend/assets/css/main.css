@@ -1,0 +1,64 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-bg text-ink font-body antialiased;
+  background-image: radial-gradient(80% 60% at 50% -10%, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0) 60%);
+}
+
+h1, h2, h3, .font-display {
+  font-family: theme('fontFamily.display');
+  letter-spacing: -0.01em;
+}
+
+::selection {
+  background: rgba(154,103,224,0.55);
+  color: #fff;
+}
+
+/* thin, elegant scrollbar */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: #2B2A2E; }
+::-webkit-scrollbar-thumb { background: #5A5960; border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: #6F6E76; }
+
+.eyebrow {
+  @apply uppercase text-xs tracking-[0.2em] text-accent-light font-semibold;
+}
+
+.section {
+  @apply max-w-7xl mx-auto px-5 sm:px-8;
+}
+
+/* Black frame between stacked page sections (header / sections / footer). */
+main section + section,
+main section + div,
+main div.page-block + div.page-block {
+  border-top: 2px solid #000000;
+}
+
+.btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 font-body font-semibold text-sm transition-all duration-200 border-2;
+}
+.btn-primary {
+  @apply btn bg-accent text-white border-black hover:brightness-110 active:scale-[0.98];
+}
+.btn-secondary {
+  @apply btn bg-surface-2 text-ink border-black hover:bg-white hover:text-black;
+}
+.btn-ghost {
+  @apply btn border-transparent text-ink hover:bg-white/10;
+}
+
+.card-surface {
+  @apply bg-surface border-2 border-black rounded-xl2;
+}
+
+.badge {
+  @apply inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-bold tracking-wide border border-black/70;
+}
